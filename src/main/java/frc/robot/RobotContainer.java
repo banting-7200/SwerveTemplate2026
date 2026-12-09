@@ -4,7 +4,6 @@
 
 package frc.robot;
 
-import com.pathplanner.lib.auto.NamedCommands;
 import dev.doglog.DogLog;
 import dev.doglog.DogLogOptions;
 import edu.wpi.first.math.VecBuilder;
@@ -21,17 +20,9 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.StartEndCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import frc.robot.Commands.TurretCommands.FixJam;
-import frc.robot.Commands.TurretCommands.ResetTurret;
-import frc.robot.Commands.TurretCommands.ShootFuel;
 import frc.robot.Subsystems.ElasticSubsystem;
-import frc.robot.Subsystems.FeederSubsystem;
-import frc.robot.Subsystems.HopperSubsystem;
-import frc.robot.Subsystems.IntakeSubsystem;
-import frc.robot.Subsystems.IntakeSubsystem.IntakeState;
 import frc.robot.Subsystems.LightsSubsystem;
 import frc.robot.Subsystems.SwerveSubsystem;
-import frc.robot.Subsystems.TurretSubsystem;
 import frc.robot.Utilites.Constants;
 import frc.robot.Utilites.Constants.OperatorConstants;
 import frc.robot.Utilites.Constants.PWMPorts;
@@ -67,10 +58,10 @@ public class RobotContainer {
           Constants.CANIds.PDH_ID,
           ModuleType.kRev); // The Rev PowerDistribution board, with its CAN ID
   FieldLayout field = new FieldLayout(); // The layout of all the april tags
-  IntakeSubsystem intake;
-  HopperSubsystem hopper;
-  FeederSubsystem feeder;
-  TurretSubsystem turret;
+  //   IntakeSubsystem intake;
+  //   HopperSubsystem hopper;
+  //   FeederSubsystem feeder;
+  //   TurretSubsystem turret;
 
   // The 3 PID Controllers needed for the accurate aligning to an april tag
   private PIDController forwardPID = new PIDController(3, 0, 0.001);
@@ -114,10 +105,10 @@ public class RobotContainer {
     DogLog.setOptions(new DogLogOptions().withCaptureDs(true));
     DogLog.setPdh(PDH);
 
-    intake = new IntakeSubsystem();
-    feeder = new FeederSubsystem();
-    turret = new TurretSubsystem();
-    hopper = new HopperSubsystem();
+    // intake = new IntakeSubsystem();
+    // feeder = new FeederSubsystem();
+    // turret = new TurretSubsystem();
+    // hopper = new HopperSubsystem();
 
     elasticSubsystem.putAutoChooser();
     configureBindings();
@@ -167,45 +158,45 @@ public class RobotContainer {
                 }));
     driverXbox.a().onTrue((Commands.runOnce(drivebase::zeroGyroWithAlliance)));
 
-    driverXbox
-        .leftTrigger(0.2)
-        .and(operatorXbox.leftTrigger(0.2).negate())
-        .whileTrue(
-            new StartEndCommand(
-                () -> intake.setState(IntakeState.INTAKING_FUEL),
-                () -> intake.setState(IntakeState.NORMAL),
-                intake));
+    // driverXbox
+    //     .leftTrigger(0.2)
+    //     .and(operatorXbox.leftTrigger(0.2).negate())
+    //     .whileTrue(
+    //         new StartEndCommand(
+    //             () -> intake.setState(IntakeState.INTAKING_FUEL),
+    //             () -> intake.setState(IntakeState.NORMAL),
+    //             intake));
 
-    operatorXbox
-        .rightTrigger(0.2)
-        .and(operatorXbox.a().negate())
-        .whileTrue(new ShootFuel(turret, drivebase, hopper, feeder, lights))
-        .whileFalse(new ResetTurret(turret, hopper, feeder));
+    // operatorXbox
+    //     .rightTrigger(0.2)
+    //     .and(operatorXbox.a().negate())
+    //     .whileTrue(new ShootFuel(turret, drivebase, hopper, feeder, lights))
+    //     .whileFalse(new ResetTurret(turret, hopper, feeder));
 
-    operatorXbox
-        .leftTrigger(0.2)
-        .whileTrue(
-            new StartEndCommand(
-                () -> intake.setState(IntakeState.AGITATING_FUEL),
-                () -> intake.setState(IntakeState.NORMAL),
-                intake));
+    // operatorXbox
+    //     .leftTrigger(0.2)
+    //     .whileTrue(
+    //         new StartEndCommand(
+    //             () -> intake.setState(IntakeState.AGITATING_FUEL),
+    //             () -> intake.setState(IntakeState.NORMAL),
+    //             intake));
 
-    operatorXbox
-        .a()
-        .whileTrue(new FixJam(turret, hopper, feeder))
-        .onFalse(new ResetTurret(turret, hopper, feeder));
+    // operatorXbox
+    //     .a()
+    //     .whileTrue(new FixJam(turret, hopper, feeder))
+    //     .onFalse(new ResetTurret(turret, hopper, feeder));
   }
 
   public void enabledPeriodic() {
-    turret.run();
-    intake.run();
+    // turret.run();
+    // intake.run();
     // DriverStation.getMatchTime()
     // driverXbox.setRumble(RumbleType.kBothRumble, 0);
   }
 
   public void autoPeriodic() {
-    turret.run();
-    intake.run();
+    // turret.run();
+    // intake.run();
   }
 
   public void robotPeriodic() {
@@ -217,7 +208,7 @@ public class RobotContainer {
 
   public void updateDashboard() {
     ElasticSubsystem.putColor("Lights", lights.getLEDRequest().getColour());
-    ElasticSubsystem.putNumber("Hopper Current", hopper.getCurrent());
+    // ElasticSubsystem.putNumber("Hopper Current", hopper.getCurrent());
     ElasticSubsystem.putNumber("Robot Current", PDH.getTotalCurrent());
     ElasticSubsystem.putNumber("Robot Voltage", PDH.getVoltage());
     ElasticSubsystem.putNumber("Match Time", DriverStation.getMatchTime());
@@ -306,26 +297,26 @@ public class RobotContainer {
   // #endregion
 
   public void registerNamedCommands() {
-    NamedCommands.registerCommand(
-        "ShootFuel", new ShootFuel(turret, drivebase, hopper, feeder, lights).withTimeout(8));
-    NamedCommands.registerCommand(
-        "IntakeFuel",
-        new StartEndCommand(
-            () -> intake.setState(IntakeState.INTAKING_FUEL),
-            () -> intake.setState(IntakeState.NORMAL),
-            intake));
-    NamedCommands.registerCommand(
-        "AgitateFuel",
-        new StartEndCommand(
-                () -> intake.setState(IntakeState.AGITATING_FUEL),
-                () -> intake.setState(IntakeState.NORMAL),
-                intake)
-            .withTimeout(8));
+    // NamedCommands.registerCommand(
+    //     "ShootFuel", new ShootFuel(turret, drivebase, hopper, feeder, lights).withTimeout(8));
+    // NamedCommands.registerCommand(
+    //     "IntakeFuel",
+    //     new StartEndCommand(
+    //         () -> intake.setState(IntakeState.INTAKING_FUEL),
+    //         () -> intake.setState(IntakeState.NORMAL),
+    //         intake));
+    // NamedCommands.registerCommand(
+    //     "AgitateFuel",
+    //     new StartEndCommand(
+    //             () -> intake.setState(IntakeState.AGITATING_FUEL),
+    //             () -> intake.setState(IntakeState.NORMAL),
+    //             intake)
+    //         .withTimeout(8));
 
-    NamedCommands.registerCommand(
-        "StartIntaking",
-        Commands.runOnce(() -> intake.setState(IntakeState.INTAKING_FUEL), intake));
-    NamedCommands.registerCommand(
-        "StopIntaking", Commands.runOnce(() -> intake.setState(IntakeState.NORMAL), intake));
+    // NamedCommands.registerCommand(
+    //     "StartIntaking",
+    //     Commands.runOnce(() -> intake.setState(IntakeState.INTAKING_FUEL), intake));
+    // NamedCommands.registerCommand(
+    //     "StopIntaking", Commands.runOnce(() -> intake.setState(IntakeState.NORMAL), intake));
   }
 }
