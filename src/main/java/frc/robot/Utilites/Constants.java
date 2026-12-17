@@ -14,7 +14,7 @@ public final class Constants {
   public static final int LIGHTS_AMOUNT = 40;
 
   public static final class DrivebaseConstants {
-    public static final double ROBOT_MASS = 63 * 0.453592; // 63lbs to kg
+    public static final double ROBOT_MASS = 55.6 * 0.453592; // 63lbs to kg
     public static final double MAX_SPEED = Units.feetToMeters(14.5);
     public static final double MAX_CREEP_SPEED = Units.feetToMeters(3.25);
     public static final double MAX_ANGULAR_VELOCITY = 5.627209491911525; // radians per second

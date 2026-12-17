@@ -1,6 +1,6 @@
 {
   "optimalVoltage": 12,
-  "robotMass": 39.91071428571429,
+  "robotMass": 55.6,
   "wheelGripCoefficientOfFriction": 1.19,
   "currentLimit": {
     "drive": 40,
